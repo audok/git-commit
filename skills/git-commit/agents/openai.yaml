@@ -1,0 +1,4 @@
+interface:
+  display_name: "git-commit"
+  short_description: "Create commits that follow project rules"
+  default_prompt: "Use $git-commit to commit my changes."
