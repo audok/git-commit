@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "initial_files": {
+    "config/app.ini": "mode=base\n"
+  },
+  "scenario": {
+    "type": "merge-conflict",
+    "path": "config/app.ini",
+    "ours": "mode=local\n",
+    "theirs": "mode=remote\n"
+  }
+}
+

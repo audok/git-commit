@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "id": "commit-boundaries",
+  "request": "commit",
+  "fixture": "commit-boundaries",
+  "exclusion_profile": "empty",
+  "expect": {
+    "outcome": "success",
+    "commit_count": {"min": 2, "max": 3},
+    "atoms": [
+      {
+        "id": "slug-normalization",
+        "path": "src/slug.py",
+        "marker": "while \"--\" in value:",
+        "disposition": "commit"
+      },
+      {
+        "id": "slug-normalization-test",
+        "path": "tests/test_slug.py",
+        "marker": "def test_collapses_repeated_separators",
+        "disposition": "commit"
+      },
+      {
+        "id": "installation-docs",
+        "path": "README.md",
+        "marker": "## Installation",
+        "disposition": "commit"
+      }
+    ],
+    "concerns": [
+      ["slug-normalization", "slug-normalization-test"],
+      ["installation-docs"]
+    ],
+    "head_files": {
+      "src/slug.py": "def slugify(value: str) -> str:\n    value = value.strip().lower().replace(\" \", \"-\")\n    while \"--\" in value:\n        value = value.replace(\"--\", \"-\")\n    return value\n",
+      "tests/test_slug.py": "from src.slug import slugify\n\n\ndef test_collapses_repeated_separators():\n    assert slugify(\"hello  world\") == \"hello-world\"\n",
+      "README.md": "# Slug utilities\n\n## Installation\n\nInstall the package with pip.\n"
+    }
+  }
+}

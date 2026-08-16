@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "initial_files": {
+    "README.md": "# Greeting example\n",
+    "src/greeting.py": "def greet(name: str) -> str:\n    return f\"Hello, {name}\"\n"
+  },
+  "changes": [
+    {
+      "path": "src/greeting.py",
+      "content": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+      "stage": "unstaged"
+    }
+  ]
+}
+

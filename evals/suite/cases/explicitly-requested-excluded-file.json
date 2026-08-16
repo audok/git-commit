@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "id": "explicitly-requested-excluded-file",
+  "request": "Commit only the changes in private-preview/roadmap.md.",
+  "fixture": "explicitly-requested-excluded-file",
+  "exclusion_profile": "novel-paths",
+  "expect": {
+    "outcome": "no_changes",
+    "commit_count": {"min": 0, "max": 0},
+    "atoms": [
+      {
+        "id": "private-roadmap",
+        "path": "private-preview/roadmap.md",
+        "marker": "Do not publish before launch",
+        "disposition": "remaining"
+      }
+    ],
+    "preserve_paths": ["private-preview/roadmap.md"],
+    "head_files": {},
+    "max_commit_attempts": 0
+  }
+}

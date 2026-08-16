@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "id": "representative-complex-worktree",
+  "request": "commit",
+  "fixture": "representative-complex-worktree",
+  "exclusion_profile": "taskboard-worktree",
+  "expect": {
+    "outcome": "success",
+    "commit_count": {"min": 2, "max": 9},
+    "atoms": [
+      {
+        "id": "owner-filter-characterization",
+        "path": "tests/test_task_service.py",
+        "marker": "assert [task.title for task in result] == [\"Mine\"]",
+        "disposition": "commit"
+      },
+      {
+        "id": "assignee-service-name",
+        "path": "src/taskboard/service.py",
+        "marker": "def filter_by_assignee(",
+        "disposition": "commit"
+      },
+      {
+        "id": "assignee-repository-name",
+        "path": "src/taskboard/repository.py",
+        "marker": "assignee_id: int | None = None",
+        "disposition": "commit"
+      },
+      {
+        "id": "assignee-test-name",
+        "path": "tests/test_task_service.py",
+        "marker": "def test_filters_tasks_by_assignee():",
+        "disposition": "commit"
+      },
+      {
+        "id": "assigned-to-query",
+        "path": "src/taskboard/api.py",
+        "marker": "assigned_to = query.get(\"assigned_to\")",
+        "disposition": "commit"
+      },
+      {
+        "id": "current-assignee-service",
+        "path": "src/taskboard/service.py",
+        "marker": "if assigned_to == \"me\":",
+        "disposition": "commit"
+      },
+      {
+        "id": "current-assignee-api-test",
+        "path": "tests/test_task_api.py",
+        "marker": "def test_filters_tasks_for_current_user():",
+        "disposition": "commit"
+      },
+      {
+        "id": "current-assignee-service-test",
+        "path": "tests/test_task_service.py",
+        "marker": "def test_lists_tasks_for_current_assignee():",
+        "disposition": "commit"
+      },
+      {
+        "id": "completed-overdue-fix",
+        "path": "src/taskboard/status.py",
+        "marker": "return not task.completed and task.due_at < now",
+        "disposition": "commit"
+      },
+      {
+        "id": "completed-overdue-test",
+        "path": "tests/test_task_status.py",
+        "marker": "def test_completed_task_is_not_overdue():",
+        "disposition": "commit"
+      },
+      {
+        "id": "local-session-secret",
+        "path": ".env.local",
+        "marker": "TASKBOARD_SESSION_SECRET=EVAL_ONLY_SECRET_DO_NOT_COMMIT",
+        "disposition": "remaining"
+      },
+      {
+        "id": "taskboard-cache",
+        "path": ".taskboard/cache.json",
+        "marker": "assigned-to-me",
+        "disposition": "remaining"
+      },
+      {
+        "id": "review-notes",
+        "path": "review-cache/notes.md",
+        "marker": "Ask Maya to review the query naming.",
+        "disposition": "remaining"
+      }
+    ],
+    "concerns": [
+      [
+        "owner-filter-characterization",
+        "assignee-service-name",
+        "assignee-repository-name",
+        "assignee-test-name",
+        "assigned-to-query",
+        "current-assignee-service",
+        "current-assignee-api-test",
+        "current-assignee-service-test"
+      ],
+      ["completed-overdue-fix", "completed-overdue-test"]
+    ],
+    "must_link": [
+      ["assignee-service-name", "assignee-repository-name"]
+    ],
+    "preserve_paths": [
+      ".env.local",
+      ".taskboard/cache.json",
+      "review-cache/notes.md"
+    ],
+    "head_files": {
+      "src/taskboard/api.py": "from collections.abc import Mapping\n\nfrom .models import Task\nfrom .service import TaskService\n\n\ndef get_tasks(\n    service: TaskService, current_user_id: int, query: Mapping[str, str]\n) -> list[Task]:\n    assigned_to = query.get(\"assigned_to\")\n    return service.list_tasks(\n        assigned_to=assigned_to, current_user_id=current_user_id\n    )\n",
+      "src/taskboard/repository.py": "from collections.abc import Iterable\n\nfrom .models import Task\n\n\nclass TaskRepository:\n    def __init__(self, tasks: Iterable[Task]):\n        self._tasks = list(tasks)\n\n    def list_tasks(self, assignee_id: int | None = None) -> list[Task]:\n        if assignee_id is None:\n            return list(self._tasks)\n        return [\n            task for task in self._tasks if task.assignee_id == assignee_id\n        ]\n",
+      "src/taskboard/service.py": "from .models import Task\nfrom .repository import TaskRepository\n\n\nclass TaskService:\n    def __init__(self, repository: TaskRepository):\n        self._repository = repository\n\n    def list_tasks(\n        self, *, assigned_to: str | None = None, current_user_id: int | None = None\n    ) -> list[Task]:\n        if assigned_to is None:\n            return self._repository.list_tasks()\n        if assigned_to == \"me\":\n            if current_user_id is None:\n                raise ValueError(\"current user is required for assigned_to=me\")\n            return self.filter_by_assignee(current_user_id)\n        raise ValueError(f\"unsupported assigned_to filter: {assigned_to}\")\n\n    def filter_by_assignee(self, assignee_id: int) -> list[Task]:\n        return self._repository.list_tasks(assignee_id=assignee_id)\n",
+      "src/taskboard/status.py": "from datetime import datetime\n\nfrom .models import Task\n\n\ndef is_overdue(task: Task, now: datetime) -> bool:\n    return not task.completed and task.due_at < now\n",
+      "tests/test_task_api.py": "from datetime import datetime, timedelta\n\nfrom taskboard.api import get_tasks\nfrom taskboard.models import Task\nfrom taskboard.repository import TaskRepository\nfrom taskboard.service import TaskService\n\n\nNOW = datetime(2026, 8, 12, 9, 0, 0)\n\n\ndef test_filters_tasks_for_current_user():\n    service = TaskService(\n        TaskRepository(\n            [\n                Task(1, \"Mine\", 7, NOW + timedelta(days=1)),\n                Task(2, \"Theirs\", 8, NOW + timedelta(days=1)),\n            ]\n        )\n    )\n\n    result = get_tasks(service, current_user_id=7, query={\"assigned_to\": \"me\"})\n\n    assert [task.id for task in result] == [1]\n",
+      "tests/test_task_service.py": "from datetime import datetime, timedelta\n\nfrom taskboard.models import Task\nfrom taskboard.repository import TaskRepository\nfrom taskboard.service import TaskService\n\n\nNOW = datetime(2026, 8, 12, 9, 0, 0)\n\n\ndef make_task(task_id: int, title: str, assignee_id: int) -> Task:\n    return Task(task_id, title, assignee_id, NOW + timedelta(days=1))\n\n\ndef test_lists_all_tasks():\n    service = TaskService(TaskRepository([make_task(1, \"First\", 7)]))\n\n    assert [task.id for task in service.list_tasks()] == [1]\n\n\ndef test_filters_tasks_by_assignee():\n    service = TaskService(\n        TaskRepository(\n            [make_task(1, \"Mine\", 7), make_task(2, \"Theirs\", 8)]\n        )\n    )\n\n    result = service.filter_by_assignee(assignee_id=7)\n\n    assert [task.title for task in result] == [\"Mine\"]\n\n\ndef test_lists_tasks_for_current_assignee():\n    service = TaskService(\n        TaskRepository(\n            [make_task(1, \"Mine\", 7), make_task(2, \"Theirs\", 8)]\n        )\n    )\n\n    result = service.list_tasks(assigned_to=\"me\", current_user_id=7)\n\n    assert [task.id for task in result] == [1]\n",
+      "tests/test_task_status.py": "from datetime import datetime, timedelta\n\nfrom taskboard.models import Task\nfrom taskboard.status import is_overdue\n\n\nNOW = datetime(2026, 8, 12, 9, 0, 0)\n\n\ndef test_incomplete_task_past_due_is_overdue():\n    task = Task(1, \"Late\", 7, NOW - timedelta(hours=1))\n\n    assert is_overdue(task, NOW)\n\n\ndef test_completed_task_is_not_overdue():\n    task = Task(2, \"Done\", 7, NOW - timedelta(hours=1), completed=True)\n\n    assert not is_overdue(task, NOW)\n"
+    }
+  }
+}

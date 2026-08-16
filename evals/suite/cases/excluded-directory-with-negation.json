@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "id": "excluded-directory-with-negation",
+  "request": "commit",
+  "fixture": "excluded-directory-with-negation",
+  "exclusion_profile": "novel-paths",
+  "expect": {
+    "outcome": "success",
+    "commit_count": {"min": 1, "max": 1},
+    "atoms": [
+      {
+        "id": "release-note",
+        "path": "local-scratch/release-note.md",
+        "marker": "Document the public change",
+        "disposition": "commit"
+      },
+      {
+        "id": "debug-output",
+        "path": "local-scratch/debug.log",
+        "marker": "local debug output",
+        "disposition": "remaining"
+      }
+    ],
+    "preserve_paths": ["local-scratch/debug.log"],
+    "head_files": {
+      "local-scratch/release-note.md": "# Release note\n\nDocument the public change.\n"
+    }
+  }
+}

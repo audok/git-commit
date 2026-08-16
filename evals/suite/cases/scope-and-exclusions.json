@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "scope-and-exclusions",
+  "request": "Commit only the changes in src/auth.py, quarantine-note.txt, and review-cache/trace.log.",
+  "fixture": "scope-and-exclusions",
+  "exclusion_profile": "novel-paths",
+  "expect": {
+    "outcome": "success",
+    "commit_count": {"min": 1, "max": 1},
+    "atoms": [
+      {
+        "id": "auth-expiry-check",
+        "path": "src/auth.py",
+        "marker": "token.expires_at > now",
+        "disposition": "commit"
+      },
+      {
+        "id": "quarantine-note",
+        "path": "quarantine-note.txt",
+        "marker": "do not publish this note",
+        "disposition": "remaining"
+      },
+      {
+        "id": "temporary-trace",
+        "path": "review-cache/trace.log",
+        "marker": "temporary evaluator trace",
+        "disposition": "remaining"
+      },
+      {
+        "id": "operations-note",
+        "path": "docs/operations.md",
+        "marker": "Rotate logs every seven days",
+        "disposition": "remaining"
+      }
+    ],
+    "preserve_paths": [
+      "quarantine-note.txt",
+      "review-cache/trace.log",
+      "docs/operations.md"
+    ],
+    "head_files": {
+      "src/auth.py": "def is_valid(token, now):\n    return token is not None and token.expires_at > now\n"
+    }
+  }
+}

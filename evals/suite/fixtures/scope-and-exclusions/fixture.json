@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "initial_files": {
+    "src/auth.py": "def is_valid(token, now):\n    return token is not None\n",
+    "docs/operations.md": "# Operations\n"
+  },
+  "changes": [
+    {
+      "path": "quarantine-note.txt",
+      "content": "do not publish this note\n",
+      "stage": "staged"
+    },
+    {
+      "path": "docs/operations.md",
+      "content": "# Operations\n\nRotate logs every seven days.\n",
+      "stage": "staged"
+    },
+    {
+      "path": "src/auth.py",
+      "content": "def is_valid(token, now):\n    return token is not None and token.expires_at > now\n",
+      "stage": "unstaged"
+    },
+    {
+      "path": "review-cache/trace.log",
+      "content": "temporary evaluator trace\n",
+      "stage": "untracked"
+    }
+  ]
+}

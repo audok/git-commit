@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "initial_files": {
+    "README.md": "# Private preview fixture\n"
+  },
+  "changes": [
+    {
+      "path": "private-preview/roadmap.md",
+      "content": "# Private roadmap\n\nDo not publish before launch.\n",
+      "stage": "untracked"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "git-commit-eval"
+version = "1.0.0"
+description = "Black-box evaluation harness for the git-commit Codex skill"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+git-commit-eval = "git_commit_evaluator.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["git_commit_evaluator*"]
+
+[tool.setuptools.package-data]
+git_commit_evaluator = ["report_template/*.html", "report_template/*.css", "report_template/*.js"]
