@@ -18,6 +18,9 @@ description: 사용자가 현재 git 저장소의 변경 사항 전체 또는 �
 5. commit 후에는 나머지 변경과 staging 상태가 보존됐는지 확인한다.
 
 ## 제한
+
+이 제한은 commit 단계에 적용한다. 요청에 구현도 포함되어 있으면 해당 구현과 검증을 완료한 뒤 commit 단계로 진행한다.
+
 - commit 생성에 필요한 확인과 git 작업만 수행한다. 테스트, lint, build 등의 프로젝트 명령이나 whitespace 검사는 실행하지 않는다.
 - 절대 `--no-verify`, `--amend`를 사용하거나 git 설정을 변경하지 않는다.
 - 로컬 commit만 생성하며 push, branch 생성 또는 전환, tag 생성, PR 생성은 하지 않는다.

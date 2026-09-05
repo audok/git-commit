@@ -18,6 +18,9 @@ description: Use this skill when the user asks to commit all or a requested subs
 5. After each commit, verify that the remaining changes and staging state are preserved.
 
 ## Restrictions
+
+These restrictions apply to the commit stage. When the request also authorizes implementation, complete that implementation and its validation before entering this stage.
+
 - Perform only the inspections and Git operations required to create commits. Do not run tests, linters, builds, whitespace checks, or other project commands.
 - Never use `--no-verify`, `--amend`, or change git configuration.
 - Create local commits only; never push, create or switch branches, create tags, or create pull requests.
