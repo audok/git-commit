@@ -11,17 +11,15 @@ description: Use this skill when the user asks to commit all or a requested subs
 5. If no candidates remain, stop and report without creating an empty commit.
 
 ## Create Commits
-1. Determine separately whether project rules specify commit boundaries and messages before reading `references/guidelines.md`. Read and apply only the corresponding parts for an unspecified category.
-2. Create all determined commits without intermediate approval or plan confirmation.
-3. For each commit, prepare only its assigned changes without modifying the worktree or the staging state of other changes. Immediately before committing, verify that the staged diff contains only its assigned changes and no excluded paths.
-4. Run each `git commit` separately so its status is observed and hooks execute. On failure, stop without retrying or bypassing it; preserve prior successful commits.
-5. After each commit, verify that the remaining changes and staging state are preserved.
+1. First check each category separately: whether project rules define commit boundaries and whether they define message requirements. Read and apply the corresponding parts of `references/guidelines.md` only for categories not covered by project rules.
+2. Following the applicable commit boundary rules, first identify changes that can be reverted independently, making each as atomic as possible. Build a commit around each change with its required implementation, tests, and documentation, and verify that it includes no other changes.
+3. For every planned commit, follow the steps below without pausing for approval or plan confirmation.
+4. For each commit, prepare only the changes assigned to it without modifying the worktree or the staging state of other changes. Immediately before committing, verify that the staged diff contains only those changes and no excluded paths.
+5. Run each `git commit` as a separate command to observe its exit status directly and allow hooks to run. On failure, stop without retrying or bypassing the failure; preserve prior successful commits.
+6. After each commit, verify that the remaining changes and staging state are preserved.
 
 ## Restrictions
-
-These restrictions apply to the commit stage. When the request also authorizes implementation, complete that implementation and its validation before entering this stage.
-
-- Perform only the inspections and Git operations required to create commits. Do not run tests, linters, builds, whitespace checks, or other project commands.
+- Perform only the change inspections and Git operations needed to create commits. Do not directly run project quality checks such as tests, linters, or builds.
 - Never use `--no-verify`, `--amend`, or change git configuration.
 - Create local commits only; never push, create or switch branches, create tags, or create pull requests.
 - Never commit secrets such as API keys, tokens, credentials, or private keys.

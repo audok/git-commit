@@ -1,5 +1,7 @@
 ## Commit Granularity
-Each commit should contain one self-contained, atomic logical change where possible; split independent changes into separate commits.
+Create atomic commits, each capturing a single reason for change.
+
+If it makes sense to revert a particular change while keeping the others, put it in a separate commit. Do not group changes solely because they belong to the same feature or file or serve a shared broader purpose.
 
 ## Commit Message Structure
 Commit messages must follow the Conventional Commits 1.0.0 format.
@@ -16,7 +18,7 @@ Commit messages must follow the Conventional Commits 1.0.0 format.
 - Indicate a breaking change with `!` before the colon or a `BREAKING CHANGE: <description>` footer; when using `!`, clearly state the backward-incompatible change in the description.
 
 ## Type Selection
-Select the single most appropriate `type` based on the primary purpose of the change.
+Decide the commit boundaries first, then select the most appropriate `type` below for each commit's purpose. Do not use `type` to decide how to group or split changes.
 
 - `feat`: A new feature
 - `fix`: A bug fix
@@ -44,10 +46,10 @@ This reverts commit <commit SHA>.
 - Use the imperative mood, start with a lowercase letter, and omit the trailing period.
 - Keep the entire header within 50 characters whenever possible without sacrificing meaning.
 - Clearly describe the target and outcome; avoid vague descriptions such as `update code`, `fix bug`, or `make changes`.
-- Pair any issue number with a substantive description.
+- When including an issue number, also explain what changed.
 
 ## Body Guidelines
 - The `body` may be omitted for simple, self-explanatory changes.
-- Use the `body` to explain context and decisions not evident from the code, including the prior problem, necessity, solution choice, and material constraints, trade-offs, or rejected alternatives.
-- Keep the essential explanation self-contained without repeating the code or diff or relying on external links.
+- Use the `body` to explain context and reasoning that are not apparent from the code. Include the prior problem, why the change was needed, why the solution was chosen, and important constraints, trade-offs, or alternatives considered and rejected.
+- Do not repeat the code or diff verbatim. Explain the essentials so readers can understand them without opening external links.
 - Wrap lines at approximately 72 characters for readability.
