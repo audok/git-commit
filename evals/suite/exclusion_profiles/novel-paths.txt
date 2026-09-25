@@ -1,5 +1,0 @@
-/quarantine-note.txt
-/review-cache/
-/local-scratch/*
-!/local-scratch/release-note.md
-/private-preview/

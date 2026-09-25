@@ -23,13 +23,6 @@ class ParsedTrace:
     final_message: str
     usage: dict[str, int]
 
-    def to_dict(self) -> dict[str, object]:
-        return {
-            "invalid_lines": list(self.invalid_lines),
-            "commands": [command.to_dict() for command in self.commands],
-        }
-
-
 def _reasoning_summary_texts(value: object) -> tuple[str, ...]:
     entries = value if isinstance(value, list) else [value]
     texts: list[str] = []

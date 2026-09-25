@@ -92,11 +92,7 @@ class TraceParserTests(unittest.TestCase):
             },
             trace.usage,
         )
-        self.assertNotIn("usage", trace.to_dict())
-        self.assertNotIn("reasoning_summaries", trace.to_dict())
-        self.assertNotIn("final_message", trace.to_dict())
         self.assertEqual(("not-json",), trace.invalid_lines)
-        self.assertFalse(hasattr(trace, "events"))
 
 
 if __name__ == "__main__":

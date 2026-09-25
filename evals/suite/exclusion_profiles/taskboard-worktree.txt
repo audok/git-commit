@@ -1,2 +1,0 @@
-/.taskboard/
-/review-cache/

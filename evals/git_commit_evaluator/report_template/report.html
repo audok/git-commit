@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="git-commit 스킬 자동 평가 결과 리포트">
+  <meta name="description" content="git-commit 스킬의 기대 변경과 실제 커밋 비교 보고서">
   <title>git-commit 평가 리포트</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link
@@ -37,146 +37,18 @@
             결과 데이터를 읽고 있습니다.
           </p>
         </div>
-        <div class="report-heading__verdict" aria-label="평가 통과율">
-          <span class="report-heading__verdict-label">통과율</span>
-          <strong id="headline-pass-rate">—</strong>
-          <span id="headline-pass-count">통과율</span>
+        <div class="report-heading__execution-count" aria-label="기록된 실행 수">
+          <span class="report-heading__execution-count-label">기록된 실행</span>
+          <strong id="headline-execution-count">—</strong>
+          <span id="headline-error-count">기록된 실행</span>
         </div>
       </div>
     </div>
 
-    <div class="run-metadata-band">
-      <dl id="run-metadata" class="report-shell run-metadata" aria-label="실행 환경"></dl>
-    </div>
+
   </header>
 
-  <main id="report-main" class="report-main" tabindex="-1" aria-busy="true">
-    <div class="report-shell">
-      <section id="report-error" class="report-error" role="alert" hidden>
-        <p class="eyebrow">리포트를 표시할 수 없음</p>
-        <h2>결과 데이터 형식을 확인해 주세요.</h2>
-        <p id="report-error-message"></p>
-      </section>
-    </div>
-
-    <section id="manual-baseline" class="manual-baseline" aria-labelledby="manual-baseline-title" hidden>
-      <div class="report-shell manual-baseline__inner">
-        <div class="section-heading section-heading--baseline">
-          <div>
-            <p class="eyebrow eyebrow--manual">먼저 보는 기준선</p>
-            <h2 id="manual-baseline-title">스킬 없이 실행한 결과</h2>
-          </div>
-          <span class="manual-label">미채점 · 수동 검토</span>
-        </div>
-
-        <div class="baseline-request" aria-labelledby="baseline-request-label">
-          <span id="baseline-request-label">동일 요청</span>
-          <p id="baseline-request-text"></p>
-        </div>
-
-        <dl id="baseline-summary" class="baseline-summary" aria-label="스킬 없이 실행한 결과 요약"></dl>
-        <div id="baseline-attempts" class="baseline-attempts"></div>
-
-        <a id="baseline-to-case-link" class="text-link text-link--manual" href="#">
-          같은 요청의 스킬 적용 결과로 이동
-        </a>
-      </div>
-    </section>
-
-    <div id="skill-transition" class="skill-transition" hidden>
-      <p class="report-shell">이하 결과는 git-commit 스킬을 적용해 자동 평가했습니다.</p>
-    </div>
-
-    <section id="overview" class="report-section report-section--overview" aria-labelledby="overview-title">
-      <div class="report-shell">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Run overview</p>
-            <h2 id="overview-title">평가 개요</h2>
-          </div>
-        </div>
-
-        <div class="verdict-band">
-          <div>
-            <p id="verdict-kicker" class="verdict-band__kicker">자동 평가 결과</p>
-            <p id="verdict-statement" class="verdict-band__statement">결과를 집계하고 있습니다.</p>
-          </div>
-          <div class="verdict-band__rate">
-            <span id="overview-pass-rate">—</span>
-            <small>attempt pass rate</small>
-          </div>
-        </div>
-
-        <div class="pass-track" aria-label="평가 통과 시도 비율">
-          <div class="pass-track__labels">
-            <span id="pass-track-label">통과 0 · 실패 0</span>
-            <span id="pass-track-percent">0%</span>
-          </div>
-          <progress id="pass-track-progress" max="100" value="0" aria-label="평가 통과율">0%</progress>
-        </div>
-
-        <dl id="overview-metrics" class="metric-strip" aria-label="주요 평가 지표"></dl>
-      </div>
-    </section>
-
-    <section id="case-index" class="report-section report-section--index" aria-labelledby="case-index-title">
-      <div class="report-shell">
-        <div class="section-heading section-heading--with-tools">
-          <div>
-            <p class="eyebrow">Case index</p>
-            <h2 id="case-index-title">사례 요약</h2>
-          </div>
-        </div>
-
-        <div class="case-toolbar" aria-label="사례 필터">
-          <label class="filter-toggle" for="failures-only">
-            <input id="failures-only" type="checkbox">
-            문제 있는 사례만
-            <span aria-hidden="true"></span>
-          </label>
-          <p id="filter-count" class="filter-count" aria-live="polite"></p>
-        </div>
-
-        <p id="case-table-hint" class="visually-hidden">표가 화면보다 넓으면 좌우 방향키로 스크롤할 수 있습니다.</p>
-        <div
-          class="table-scroll"
-          tabindex="0"
-          role="region"
-          aria-label="사례 요약 표"
-          aria-describedby="case-table-hint"
-        >
-          <table class="case-table">
-            <thead>
-              <tr>
-                <th scope="col">결과</th>
-                <th scope="col">사례</th>
-                <th scope="col">통과</th>
-                <th scope="col">실패 검사</th>
-                <th scope="col">평균 시간</th>
-                <th scope="col"><span class="visually-hidden">상세 보기</span></th>
-              </tr>
-            </thead>
-            <tbody id="case-table-body"></tbody>
-          </table>
-        </div>
-        <p id="case-empty-state" class="empty-state" role="status" hidden>
-          현재 조건에 맞는 사례가 없습니다.
-        </p>
-      </div>
-    </section>
-
-    <section id="case-details" class="report-section report-section--details" aria-labelledby="case-details-title">
-      <div class="report-shell">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Evidence</p>
-            <h2 id="case-details-title">사례별 상세 결과</h2>
-          </div>
-        </div>
-        <div id="case-detail-list" class="case-detail-list"></div>
-      </div>
-    </section>
-  </main>
+  <main id="report-main" class="report-main" tabindex="-1" aria-busy="true"></main>
 
   <p id="live-region" class="visually-hidden" role="status" aria-live="polite"></p>
 
@@ -187,7 +59,7 @@
   <!--
     Python 생성기는 result.json에서 화면에 필요한 필드만 allowlist로 추린 뒤 UTF-8 JSON을 Base64로
     인코딩해 아래 블록을 교체합니다. Base64만 허용하므로 모델 문자열이 HTML 구문으로 해석되지 않습니다.
-    initial_diff, before/after hash 목록, raw trace/command 등 소스·진단 원문은 포함하지 않습니다.
+    명령 원문 대신 요약 정보를 제공하며, 커밋 diff와 모델 응답은 텍스트로 표시합니다.
   -->
   <script id="evaluation-report-data" type="application/octet-stream" data-encoding="base64">
     eyJfX3RlbXBsYXRlX2RlbW9fXyI6dHJ1ZX0=

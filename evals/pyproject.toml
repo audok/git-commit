@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "git-commit-eval"
-version = "1.0.0"
+version = "2.0.0"
 description = "Black-box evaluation harness for the git-commit Codex skill"
 requires-python = ">=3.11"
 dependencies = []

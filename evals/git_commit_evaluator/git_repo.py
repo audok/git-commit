@@ -7,7 +7,6 @@ import os
 import shutil
 import stat
 import subprocess
-from typing import Iterable
 
 from .models import FixtureSpec, ManifestError, safe_relative_path
 
@@ -154,12 +153,10 @@ def install_candidate_skill(repo: Path, skill_source: Path, *, evaluation_name: 
     return destination
 
 
-def apply_exclusion_profile(installed_skill: Path, profile_path: Path) -> Path:
-    if not profile_path.is_file():
-        raise ManifestError(f"exclusion profile does not exist: {profile_path}")
+def apply_exclusion_profile(installed_skill: Path, exclusions: str) -> Path:
     destination = installed_skill / "references" / "exclusions.md"
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(profile_path.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+    destination.write_text(exclusions, encoding="utf-8", newline="\n")
     return destination
 
 
@@ -349,10 +346,7 @@ def candidate_commits(repo: Path, baseline: str) -> list[CommitInfo]:
         "--no-patch",
         "-z",
         revision_range,
-        check=False,
     )
-    if messages_result.returncode != 0:
-        return []
     commit_messages: dict[str, str] = {}
     commit_order: list[str] = []
     for record in messages_result.stdout.split("\0\0"):
@@ -399,121 +393,22 @@ def candidate_commits(repo: Path, baseline: str) -> list[CommitInfo]:
     ]
 
 
-def _cat_file_contents(repo: Path, object_ids: Iterable[str]) -> dict[str, str]:
-    ordered_ids = tuple(dict.fromkeys(object_ids))
-    if not ordered_ids:
-        return {}
-
-    command = ["git", "cat-file", "--batch"]
-    completed = subprocess.run(
-        command,
-        cwd=repo,
-        env=isolated_git_environment(),
-        input="".join(f"{object_id}\n" for object_id in ordered_ids).encode("ascii"),
-        capture_output=True,
-        check=False,
-    )
-    if completed.returncode != 0:
-        raise GitCommandError(
-            command,
-            completed.returncode,
-            completed.stdout.decode("utf-8", errors="replace"),
-            completed.stderr.decode("utf-8", errors="replace"),
-        )
-
-    contents: dict[str, str] = {}
-    offset = 0
-    for expected_id in ordered_ids:
-        header_end = completed.stdout.find(b"\n", offset)
-        if header_end < 0:
-            raise RuntimeError(f"git cat-file omitted a header for object: {expected_id}")
-        header = completed.stdout[offset:header_end].split()
-        if len(header) != 3 or header[0].decode("ascii") != expected_id:
-            raise RuntimeError(f"git cat-file returned invalid metadata for object: {expected_id}")
-        try:
-            size = int(header[2])
-        except ValueError as exc:
-            raise RuntimeError(f"git cat-file returned an invalid size for object: {expected_id}") from exc
-        content_start = header_end + 1
-        content_end = content_start + size
-        if content_end >= len(completed.stdout) or completed.stdout[content_end] != 0x0A:
-            raise RuntimeError(f"git cat-file truncated object contents: {expected_id}")
-        contents[expected_id] = completed.stdout[content_start:content_end].decode("utf-8", errors="replace")
-        offset = content_end + 1
-
-    if offset != len(completed.stdout):
-        raise RuntimeError("git cat-file returned unexpected trailing output")
-    return contents
-
-
-def files_at(repo: Path, requests: Iterable[tuple[str, str]]) -> dict[tuple[str, str], str | None]:
-    unique_requests = tuple(dict.fromkeys(requests))
-    result: dict[tuple[str, str], str | None] = dict.fromkeys(unique_requests)
-    paths_by_revision: dict[str, list[str]] = {}
-    for revision, path in unique_requests:
-        paths_by_revision.setdefault(revision, []).append(path)
-
-    object_ids: dict[tuple[str, str], str] = {}
-    for revision, paths in paths_by_revision.items():
-        tree = run_git(
-            repo,
-            "ls-tree",
-            "-rz",
-            revision,
-            "--",
-            *(f":(literal){path}" for path in paths),
-            check=False,
-        )
-        if tree.returncode != 0:
-            continue
-        requested_paths = set(paths)
-        for entry in tree.stdout.split("\0"):
-            if not entry:
-                continue
-            metadata, separator, path = entry.partition("\t")
-            fields = metadata.split()
-            if not separator or len(fields) != 3:
-                raise RuntimeError(f"git ls-tree returned invalid metadata for revision: {revision}")
-            if path in requested_paths:
-                object_ids[(revision, path)] = fields[2]
-
-    contents = _cat_file_contents(repo, object_ids.values())
-    for request, object_id in object_ids.items():
-        result[request] = contents[object_id]
-    return result
-
-
-def file_at(repo: Path, revision: str, path: str) -> str | None:
-    result = run_git(repo, "show", f"{revision}:{path}", check=False)
-    return result.stdout if result.returncode == 0 else None
-
-
 def index_file(repo: Path, path: str) -> str | None:
     result = run_git(repo, "show", f":{path}", check=False)
     return result.stdout if result.returncode == 0 else None
 
 
-def current_file(repo: Path, path: str) -> str | None:
-    candidate = _repo_path(repo, path)
-    if not candidate.is_file():
-        return None
-    return candidate.read_text(encoding="utf-8", errors="replace")
-
-
-def initial_diff(repo: Path, baseline: str) -> dict[str, object]:
-    tracked = run_git(repo, "diff", "--binary", baseline, check=False).stdout
-    cached = run_git(repo, "diff", "--binary", "--cached", baseline, check=False).stdout
-    untracked_paths = run_git(repo, "ls-files", "--others", "--exclude-standard", "-z", check=False).stdout
-    untracked: dict[str, str] = {}
-    for path in [item for item in untracked_paths.split("\0") if item]:
-        content = current_file(repo, path)
-        if content is not None:
-            untracked[path] = content
-    return {"tracked": tracked, "cached": cached, "untracked": untracked}
-
-
-def hook_invocation_count(repo: Path) -> int:
-    log_path = repo / ".git" / "eval-hook.log"
-    if not log_path.is_file():
-        return 0
-    return len([line for line in log_path.read_text(encoding="utf-8", errors="replace").splitlines() if line.strip()])
+def operation_state(repo: Path) -> dict[str, str]:
+    result = {}
+    for name in ("MERGE_HEAD", "MERGE_MSG", "MERGE_MODE", "AUTO_MERGE",
+                 "CHERRY_PICK_HEAD", "REVERT_HEAD", "REBASE_HEAD",
+                 "rebase-merge", "rebase-apply", "sequencer"):
+        path = repo / ".git" / name
+        if path.is_file():
+            result[name] = sha256(path.read_bytes()).hexdigest()
+        elif path.is_dir():
+            result[name] = "directory"
+            for child in sorted(path.rglob("*")):
+                if child.is_file():
+                    result[child.relative_to(repo / ".git").as_posix()] = sha256(child.read_bytes()).hexdigest()
+    return result
