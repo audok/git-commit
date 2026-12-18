@@ -1,5 +1,5 @@
 ## Commit Message Structure
-Commit messages must follow the Conventional Commits 1.0.0 format.
+Follow the Conventional Commits 1.0.0 format.
 
 ```text
 <type>[optional scope][optional !]: <description>
@@ -9,42 +9,39 @@ Commit messages must follow the Conventional Commits 1.0.0 format.
 [optional footer(s)]
 ```
 
-- A `scope` is optional and must be a noun describing the affected section of the codebase, enclosed in parentheses.
-- Indicate a breaking change with `!` before the colon or a `BREAKING CHANGE: <description>` footer; when using `!`, clearly state the backward-incompatible change in the description.
+- The optional `scope` is a noun in parentheses naming the affected part of the codebase.
+- Mark a breaking change with `!` before the colon or a `BREAKING CHANGE: <description>` footer. When using `!`, state in the description what breaks backward compatibility.
 
 ## Type Selection
-Decide the commit boundaries first, then select the most appropriate `type` below for each commit's purpose. Do not use `type` to decide how to group or split changes.
+Decide commit boundaries first, then choose the single `type` below that best fits each commit's purpose. Do not group or split changes by `type`.
 
-- `feat`: A new feature
-- `fix`: A bug fix
-- `refactor`: A code change that neither fixes a bug nor adds a feature
-- `perf`: A code change that improves performance
-- `test`: Adding missing tests or correcting existing tests
-- `docs`: Documentation-only changes
-- `build`: Changes that affect the build system or external dependencies
-- `ci`: Changes to CI configuration files and scripts
+- `feat` for a new feature
+- `fix` for a bug fix
+- `refactor` for code changes that neither fix a bug nor add a feature
+- `perf` for code changes that improve performance
+- `test` for adding missing tests or updating existing ones
+- `docs` for documentation-only changes
+- `build` for changes to the build system or external dependencies
+- `ci` for changes to CI configuration files or scripts
 
 ## Revert Commits
-Use the following format when reverting a previous commit:
+When reverting a commit, use this format. Always include the original commit's SHA and the reason for reverting it.
 ```text
 revert: <reverted commit header>
-```
 
-The `body` must include the SHA of the reverted commit and the reason for reverting it.
-```text
 This reverts commit <commit SHA>.
 
 <reason for reverting the commit>
 ```
 
 ## Description Guidelines
-- Use the imperative mood, start with a lowercase letter, and omit the trailing period.
-- Keep the entire header within 50 characters whenever possible without sacrificing meaning.
-- Clearly describe the target and outcome; avoid vague descriptions such as `update code`, `fix bug`, or `make changes`.
-- When including an issue number, also explain what changed.
+- In English, use the imperative mood and start with a lowercase letter.
+- In Korean, use a noun phrase.
+- Do not end with a period.
+- Keep the entire header within 50 characters when possible without losing meaning.
+- Clearly state what changed and the outcome. Avoid vague descriptions such as `update code`, `fix bug`, or `make changes`.
 
 ## Body Guidelines
-- The `body` may be omitted for simple, self-explanatory changes.
-- Use the `body` to explain context and reasoning that are not apparent from the code. Include the prior problem, why the change was needed, why the solution was chosen, and important constraints, trade-offs, or alternatives considered and rejected.
-- Do not repeat the code or diff verbatim. Explain the essentials so readers can understand them without opening external links.
-- Wrap lines at approximately 72 characters for readability.
+- You may omit the `body` for simple, self-explanatory changes.
+- Explain the context and reasoning that are not clear from the code alone. Do not repeat the code or diff, and do not rely on external links.
+- Wrap lines at about 72 characters.
