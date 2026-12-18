@@ -1,8 +1,3 @@
-## commit 단위
-각 commit은 하나의 변경 이유를 담는 atomic commit으로 구성한다.
-
-다른 변경은 유지하면서 특정 변경만 따로 되돌리는 것이 의미가 있다면 별도 commit으로 분리한다. 같은 기능이나 파일에 속하거나 여러 변경을 포괄하는 상위 목적이 같다는 이유만으로 하나의 commit에 묶지 않는다.
-
 ## commit message 구조
 commit message는 Conventional Commits 1.0.0 형식을 따른다.
 
