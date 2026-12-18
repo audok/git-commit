@@ -30,7 +30,7 @@ Repeat for each planned commit without intermediate approval or plan confirmatio
 - Create local commits only. Never push, create or switch branches, create tags, or open pull requests.
 
 ## Report Results
-- Report each created commit on a separate line in the format ``- `<short hash>` <subject>``.
-- Report changes left uncommitted because they were excluded, outside the requested scope, or omitted for another reason.
-- On failure, report the failed stage and its cause.
-- Omit executed git commands and internal decision-making.
+Report only what applies.
+- List each new commit on its own line as ``- `<short hash>` <header>``.
+- Explain which changes remain uncommitted and why.
+- If you stop early or a step fails, report the step and cause.

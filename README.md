@@ -82,19 +82,15 @@ This skill only creates local commits in the current project. It does not automa
 To update the remote repository, you must request a push separately.
 
 ## Result format
-After committing, the skill shows each commit's short ID and message on a separate line.
+The skill lists each new commit's short hash and message header on a separate line.
 
 For example:
 ```text
-Commits created.
-
 - `1ed8644` feat: add git commit skill
 - `0bdfd1d` test: add git commit evaluation harness
-
-No uncommitted changes remain.
 ```
 
-If any changes remain uncommitted, the skill explains why. If a commit fails, it reports the step that failed and the reason.
+The skill explains why any changes remain uncommitted. If it stops early or a step fails, it reports where and why.
 
 ## Skill files
 - [`SKILL.md`](skills/git-commit/SKILL.md) defines the workflow and default rules for grouping changes.
