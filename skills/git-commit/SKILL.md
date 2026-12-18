@@ -1,14 +1,14 @@
 ---
 name: git-commit
-description: Use this skill when the user asks to commit all or a requested subset of changes in the current git repository.
+description: Use when the user asks to commit changes in the current Git repository.
 ---
 
 ## Determine Scope
-1. Stop and report if a merge, rebase, cherry-pick, or revert is in progress, or unmerged changes exist.
-2. Use the user's requested scope, or all committable changes when none is specified.
-3. Read `references/exclusions.md`. Apply its patterns in order from the repository root according to gitignore rules.
-4. Inspect staged, unstaged, and untracked changes in scope. Never treat excluded paths as candidates, even if they are staged or explicitly requested.
-5. If no candidates remain, stop and report without creating an empty commit.
+1. If a merge, rebase, cherry-pick, or revert is in progress or any paths are unmerged, stop and report the repository state.
+2. Use only the requested scope. If unspecified, include all committable changes.
+3. Inspect staged, unstaged, and untracked changes in scope. Identify excluded paths by applying the patterns in `references/exclusions.md` in order, using gitignore rules relative to the repository root.
+4. Never commit changes to excluded paths or changes containing sensitive information (such as API keys, tokens, credentials, or private keys), even if staged or explicitly requested.
+5. If no eligible changes remain, stop and report why without creating an empty commit.
 
 ## Create Commits
 1. First check each category separately: whether project rules define commit boundaries and whether they define message requirements. Read and apply the corresponding parts of `references/guidelines.md` only for categories not covered by project rules.
@@ -22,7 +22,6 @@ description: Use this skill when the user asks to commit all or a requested subs
 - Perform only the change inspections and Git operations needed to create commits. Do not directly run project quality checks such as tests, linters, or builds.
 - Never use `--no-verify`, `--amend`, or change git configuration.
 - Create local commits only; never push, create or switch branches, create tags, or create pull requests.
-- Never commit secrets such as API keys, tokens, credentials, or private keys.
 
 ## Report Results
 - Report each created commit on a separate line in the format ``- `<short hash>` <subject>``.
