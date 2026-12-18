@@ -38,9 +38,9 @@ Use the git-commit skill to commit only the staged changes.
 ```
 
 ## Commit policy
-The project's own commit rules take priority. The skill applies the default rules in [`references/guidelines.md`](skills/git-commit/references/guidelines.md) only for aspects the project does not specify: how to split commits or how to format commit messages.
+The skill follows the project's explicit rules for splitting or grouping changes and writing commit messages. If the project leaves commit boundaries unspecified, the skill uses the atomic commit criteria in [`SKILL.md`](skills/git-commit/SKILL.md).
 
-If the project does not specify a commit message format, the skill uses [Conventional Commits 1.0.0](https://www.conventionalcommits.org/ko/v1.0.0/).
+The skill reads [`references/commit-messages.md`](skills/git-commit/references/commit-messages.md) and uses [Conventional Commits 1.0.0](https://www.conventionalcommits.org/ko/v1.0.0/) only if the project has no commit message rules.
 
 The skill does not commit sensitive information such as API keys, tokens, credentials, or private keys.
 
@@ -97,10 +97,10 @@ No uncommitted changes remain.
 If any changes remain uncommitted, the skill explains why. If a commit fails, it reports the step that failed and the reason.
 
 ## Skill files
-- [`SKILL.md`](skills/git-commit/SKILL.md)
-- [`references/guidelines.md`](skills/git-commit/references/guidelines.md) contains the default commit rules used when the project has no rules of its own.
+- [`SKILL.md`](skills/git-commit/SKILL.md) defines the workflow and default rules for grouping changes.
+- [`references/commit-messages.md`](skills/git-commit/references/commit-messages.md) contains the default commit message rules.
 - [`references/exclusions.md`](skills/git-commit/references/exclusions.md) specifies files and folders to exclude from commits.
 
 > All skill files are based on the Korean source files listed below. The English files are AI translations of those originals. The Korean originals are authoritative for all matters of content and interpretation.
 - [`docs/SKILL.ko.md`](docs/SKILL.ko.md) is the Korean source for [`SKILL.md`](skills/git-commit/SKILL.md).
-- [`docs/guidelines.ko.md`](docs/guidelines.ko.md) is the Korean source for [`references/guidelines.md`](skills/git-commit/references/guidelines.md).
+- [`docs/commit-messages.ko.md`](docs/commit-messages.ko.md) is the Korean source for [`references/commit-messages.md`](skills/git-commit/references/commit-messages.md).

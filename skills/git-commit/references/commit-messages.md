@@ -1,8 +1,3 @@
-## Commit Granularity
-Create atomic commits, each capturing a single reason for change.
-
-If it makes sense to revert a particular change while keeping the others, put it in a separate commit. Do not group changes solely because they belong to the same feature or file or serve a shared broader purpose.
-
 ## Commit Message Structure
 Commit messages must follow the Conventional Commits 1.0.0 format.
 

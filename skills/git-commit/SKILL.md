@@ -10,18 +10,24 @@ description: Use when the user asks to commit changes in the current Git reposit
 4. Never commit changes to excluded paths or changes containing sensitive information (such as API keys, tokens, credentials, or private keys), even if staged or explicitly requested.
 5. If no eligible changes remain, stop and report why without creating an empty commit.
 
+## Plan Commits
+1. Follow the project's explicit rules for splitting or grouping changes. If none exist, plan atomic commits, each with a single reason for change.
+   - Give a change its own commit if it makes sense to revert it while keeping the others.
+   - Do not group changes solely by feature, file, or broader goal.
+   - Within the requested scope, keep each change's required implementation, tests, and documentation together.
+2. Follow the project's explicit commit message rules. Read and apply `references/commit-messages.md` only if the project has none.
+
 ## Create Commits
-1. First check each category separately: whether project rules define commit boundaries and whether they define message requirements. Read and apply the corresponding parts of `references/guidelines.md` only for categories not covered by project rules.
-2. Following the applicable commit boundary rules, first identify changes that can be reverted independently, making each as atomic as possible. Build a commit around each change with its required implementation, tests, and documentation, and verify that it includes no other changes.
-3. For every planned commit, follow the steps below without pausing for approval or plan confirmation.
-4. For each commit, prepare only the changes assigned to it without modifying the worktree or the staging state of other changes. Immediately before committing, verify that the staged diff contains only those changes and no excluded paths.
-5. Run each `git commit` as a separate command to observe its exit status directly and allow hooks to run. On failure, stop without retrying or bypassing the failure; preserve prior successful commits.
-6. After each commit, verify that the remaining changes and staging state are preserved.
+Repeat for each planned commit without intermediate approval or plan confirmation.
+1. Prepare only the assigned changes. Leave the worktree unchanged and preserve the staging state of all other changes.
+2. Immediately before committing, verify that the changes Git will actually commit match the plan and contain no excluded paths.
+3. Run `git commit` as a separate command so hooks can run. Check its exit status directly. If it fails, stop committing. Do not retry or work around the failure. Keep earlier successful commits.
+4. After each commit, verify that all uncommitted changes and their staging state are intact.
 
 ## Restrictions
-- Perform only the change inspections and Git operations needed to create commits. Do not directly run project quality checks such as tests, linters, or builds.
-- Never use `--no-verify`, `--amend`, or change git configuration.
-- Create local commits only; never push, create or switch branches, create tags, or create pull requests.
+- Review only the instructions and changes needed to commit. Perform only necessary Git operations. Do not run tests, linters, builds, or other project quality checks directly.
+- Never use `--no-verify` or `--amend`. Never change Git configuration.
+- Create local commits only. Never push, create or switch branches, create tags, or open pull requests.
 
 ## Report Results
 - Report each created commit on a separate line in the format ``- `<short hash>` <subject>``.

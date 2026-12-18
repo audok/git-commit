@@ -38,9 +38,9 @@ git-commit 스킬을 사용해서 staging된 변경 사항만 커밋해줘.
 ```
 
 ## 커밋 정책
-프로젝트에 커밋 규칙이 있다면 해당 규칙을 가장 먼저 따릅니다. 커밋을 나누는 기준이나 메시지 형식이 정해져 있지 않은 경우에만 기본 규칙 [`references/guidelines.md`](skills/git-commit/references/guidelines.md)를 적용합니다.
+커밋을 나누고 메시지를 작성할 때는 프로젝트에 명시된 규칙을 따릅니다. 커밋을 나누는 기준이 없으면 [`SKILL.md`](skills/git-commit/SKILL.md)의 atomic commit 기준을 적용합니다.
 
-프로젝트에 커밋 메시지 형식이 정해져 있지 않으면 [Conventional Commits 1.0.0](https://www.conventionalcommits.org/ko/v1.0.0/) 형식을 사용합니다.
+프로젝트에 커밋 메시지 규칙이 없을 때만 [`references/commit-messages.md`](skills/git-commit/references/commit-messages.md)를 읽고 [Conventional Commits 1.0.0](https://www.conventionalcommits.org/ko/v1.0.0/) 형식을 사용합니다.
 
 API 키, token, 로그인 정보, private key와 같은 민감한 정보는 커밋하지 않습니다.
 
@@ -97,10 +97,10 @@ local-scratch/*
 커밋하지 않은 변경 사항이 있다면 그 이유도 함께 알려줍니다. 커밋에 실패하면 어느 단계에서 왜 실패했는지 알려줍니다.
 
 ## 스킬 파일
-- [`SKILL.md`](skills/git-commit/SKILL.md)
-- [`references/guidelines.md`](skills/git-commit/references/guidelines.md)는 프로젝트에 별도 규칙이 없을 때 사용할 기본 커밋 규칙을 담습니다.
+- [`SKILL.md`](skills/git-commit/SKILL.md)는 커밋 절차와 커밋을 나누는 기본 기준을 담습니다.
+- [`references/commit-messages.md`](skills/git-commit/references/commit-messages.md)는 커밋 메시지 작성에 적용할 기본 규칙을 담습니다.
 - [`references/exclusions.md`](skills/git-commit/references/exclusions.md)는 커밋에서 제외할 파일과 폴더를 지정하는 파일입니다.
 
 > 모든 스킬 파일은 아래의 한국어 파일을 원본으로 합니다. 영어로 작성된 파일은 해당 한국어 원본을 AI로 번역한 것이며, 내용 및 해석에 관한 모든 기준은 한국어 원본을 따릅니다.
 - [`docs/SKILL.ko.md`](docs/SKILL.ko.md)는 한국어로 작성되었으며, [`SKILL.md`](skills/git-commit/SKILL.md)의 원본입니다.
-- [`docs/guidelines.ko.md`](docs/guidelines.ko.md)는 한국어로 작성되었으며, [`references/guidelines.md`](skills/git-commit/references/guidelines.md)의 원본입니다.
+- [`docs/commit-messages.ko.md`](docs/commit-messages.ko.md)는 [`references/commit-messages.md`](skills/git-commit/references/commit-messages.md)의 한국어 원본입니다.
